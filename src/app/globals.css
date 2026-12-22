@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --font-anuphan: "Anuphan", system-ui, sans-serif;
+  --font-plex-thai: "IBM Plex Sans Thai", "Anuphan", system-ui, sans-serif;
+  --obsidian: #080808;
+  --carbon: #0f1012;
+  --carbon-elevated: #141519;
+  --warm-white: #f3f1ec;
+  --titanium: #9ea3ad;
+  --titanium-dim: #686d77;
+  --taillight: #d91e2a;
+  --taillight-bright: #ef2a37;
+  --hairline: rgba(243, 241, 236, 0.11);
+  --hairline-strong: rgba(243, 241, 236, 0.22);
+}
+
+@layer base {
+  html {
+    background-color: var(--obsidian);
+    color: var(--warm-white);
+    font-family: var(--font-anuphan), var(--font-plex-thai), system-ui, sans-serif;
+    letter-spacing: 0;
+    line-height: 1.72;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--obsidian);
+    color: var(--warm-white);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* Guarantee Thai diacritics, upper vowels & tone marks never clip */
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: 0;
+    line-height: 1.32;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--taillight);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial Thai Display — normal tracking + tall line-height + vertical breathing room */
+.thai-display {
+  font-family: var(--font-anuphan), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.28;
+  padding-top: 0.12em;
+  padding-bottom: 0.14em;
+}
+
+/* Technical telemetry & THB currency numerals */
+.tabular-spec {
+  font-family: var(--font-plex-thai), var(--font-anuphan), sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Restrained metallic sheen — never loud or glossy */
+.surface-metallic {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.036) 0%,
+    rgba(255, 255, 255, 0.008) 48%,
+    rgba(255, 255, 255, 0.022) 100%
+  );
+}
+
+.surface-metallic-subtle {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(8, 8, 8, 0) 100%
+  );
+}
+
+/* Thin architectural rule lines */
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hairline-box {
+  border: 1px solid var(--hairline);
+}
+
+/* Custom Range Slider for Finance Calculator */
+input[type="range"].nm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(243, 241, 236, 0.18);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].nm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--warm-white);
+  border: 2px solid var(--taillight);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+input[type="range"].nm-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: var(--taillight);
+}
+
+input[type="range"].nm-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--warm-white);
+  border: 2px solid var(--taillight);
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23252a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3e47;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
